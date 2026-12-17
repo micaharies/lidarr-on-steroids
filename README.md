@@ -1,7 +1,5 @@
 # [lidarr-on-steroids](https://github.com/youegraillot/lidarr-on-steroids/)
 
-```I'm looking for maintainers, pm me if you're interested !```
-
 [![GitHub last commit](https://img.shields.io/github/last-commit/micaharies/lidarr-on-steroids?style=for-the-badge&logo=github)](https://github.com/micaharies/lidarr-on-steroids)
 [![Docker publish](https://img.shields.io/github/actions/workflow/status/micaharies/lidarr-on-steroids/docker-publish.yml?branch=main&style=for-the-badge&logo=docker&label=image)](https://github.com/micaharies/lidarr-on-steroids/pkgs/container/lidarr-on-steroids)
 
