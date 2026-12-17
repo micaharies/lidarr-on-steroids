@@ -3,11 +3,25 @@ name: Docker CI
 on:
   workflow_dispatch:
   pull_request:
+    paths-ignore:
+      - "**.md"
+      - ".assets/**"
+      - ".github/ISSUE_TEMPLATE/**"
+      - ".github/dependabot.yml"
+      - "docker-compose.yml"
+      - "LICENSE"
   push:
     branches-ignore:
       - main
     tags-ignore:
       - "v*"
+    paths-ignore:
+      - "**.md"
+      - ".assets/**"
+      - ".github/ISSUE_TEMPLATE/**"
+      - ".github/dependabot.yml"
+      - "docker-compose.yml"
+      - "LICENSE"
 
 jobs:
   buildandpush:
