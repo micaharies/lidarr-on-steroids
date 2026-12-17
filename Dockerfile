@@ -1,4 +1,4 @@
-FROM --platform=$TARGETPLATFORM docker.io/library/node:21-alpine as deemix
+FROM --platform=$TARGETPLATFORM docker.io/library/node:22-alpine as deemix
 
 ARG TARGETPLATFORM
 ARG BUILDPLATFORM
@@ -24,7 +24,7 @@ RUN yarn dist-server
 RUN mv /deemix-gui/dist/deemix-server /deemix-server
 
 
-FROM ghcr.io/hotio/lidarr:pr-plugins-2.5.2.4317
+FROM ghcr.io/hotio/lidarr:release-3.1.6.5079
 
 LABEL maintainer="youegraillot"
 
