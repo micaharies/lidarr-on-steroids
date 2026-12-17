@@ -6,11 +6,21 @@
 [![Latest tag](https://img.shields.io/docker/v/youegraillot/lidarr-on-steroids?style=for-the-badge&logo=docker)](https://hub.docker.com/r/youegraillot/lidarr-on-steroids)
 [![Docker pulls](https://img.shields.io/docker/pulls/youegraillot/lidarr-on-steroids?style=for-the-badge&logo=docker)](https://hub.docker.com/r/youegraillot/lidarr-on-steroids)
 
-This repository bundles a modded version of Lidarr and Deemix into a docker image featuring :
+This repository bundles Lidarr (with its built-in plugin support) and Deemix into a docker image featuring :
   - Native Deemix integration as an indexer and downloader for Lidarr
   - Automatic Lidarr and Deemix configuration
   - Automatic conversion from any format with ffmpeg
   - Podman compatibility with rootless mode
+  - Dependencies kept up to date daily by Dependabot
+
+### Versions
+
+| Component | Version |
+| --- | --- |
+| Lidarr ([hotio](https://hotio.dev/containers/lidarr/) base image) | `release-3.1.6.5079` |
+| Node (Deemix build stage) | `22-alpine` |
+
+Plugin support has been part of mainline Lidarr since v3.1.2, so the image now uses hotio's stable `release` builds instead of the old `pr-plugins` branch.
 
 This allows an easy deployment, with the advantage of having a direct control over Deemix indexing and downloader capacities into Lidarr :
 
@@ -52,7 +62,6 @@ docker run \
 ### Docker Compose
 
 ```yml
-version: "3"
 services:
   lidarr:
     image: youegraillot/lidarr-on-steroids
@@ -73,13 +82,13 @@ Deemix comes with optimal settings allowing Lidarr integration, in particular re
 
 The `setup` service will install the Deemix plugin. This requires Lidarr to be restarted once.
 
-In `AUTOCONFIG` mode (default), the only manual manipulation you'll only have to fill your Deezer credentials in Deemix web UI (port [6595](http://localhost:6595) by default). Once the `/config_deemix/login.json` is filled with the resulting ARL, the `setup` will be able to create the following :
+In `AUTOCONFIG` mode (default), the only manual step is filling in your Deezer credentials in Deemix web UI (port [6595](http://localhost:6595) by default). Once the `/config_deemix/login.json` is filled with the resulting ARL, the `setup` will be able to create the following :
   - /music root folder if no other root folder is configured
   - Delay profile allowing Deemix to be used by automatic search
   - Deemix as an indexer
   - Deemix as a download client
   - Flac2Custom script connection if `FLAC2CUSTOM_ARGS` is set
-  - clean-downloads script connection to keep your downloads folder *clean* after each imports
+  - clean-downloads script connection to keep your downloads folder *clean* after each import
 
 In case you don't want the automagical part (which is really the only value of this image), just set `AUTOCONFIG` environment variable to `false`.
 
@@ -89,7 +98,7 @@ The image uses a modded version of lidarr-flac2mp3 allowing conversion from any 
 
 To enable conversion on Lidarr import, create a new Connection to a Custom Script. You can also provide your own custom conversion script, see [lidarr-flac2mp3](https://github.com/youegraillot/lidarr-flac2mp3) for more information.
 
-In `AUTOCONFIG`, if `FLAC2CUSTOM_ARGS` is set and no other connection to flac2* is found, this step done for you :
+In `AUTOCONFIG`, if `FLAC2CUSTOM_ARGS` is set and no other connection to flac2* is found, this step is done for you :
 
 !["Lidarr custom script settings"](https://github.com/youegraillot/lidarr-on-steroids/raw/main/.assets/lidarr-custom-script.png "Lidarr custom script settings")
 
