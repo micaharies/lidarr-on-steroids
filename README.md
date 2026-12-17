@@ -2,9 +2,10 @@
 
 ```I'm looking for maintainers, pm me if you're interested !```
 
-[![GitHub last commit](https://img.shields.io/github/last-commit/youegraillot/lidarr-on-steroids?style=for-the-badge&logo=github)](https://github.com/youegraillot/lidarr-on-steroids)
-[![Latest tag](https://img.shields.io/docker/v/youegraillot/lidarr-on-steroids?style=for-the-badge&logo=docker)](https://hub.docker.com/r/youegraillot/lidarr-on-steroids)
-[![Docker pulls](https://img.shields.io/docker/pulls/youegraillot/lidarr-on-steroids?style=for-the-badge&logo=docker)](https://hub.docker.com/r/youegraillot/lidarr-on-steroids)
+[![GitHub last commit](https://img.shields.io/github/last-commit/micaharies/lidarr-on-steroids?style=for-the-badge&logo=github)](https://github.com/micaharies/lidarr-on-steroids)
+[![Docker publish](https://img.shields.io/github/actions/workflow/status/micaharies/lidarr-on-steroids/docker-publish.yml?branch=main&style=for-the-badge&logo=docker&label=image)](https://github.com/micaharies/lidarr-on-steroids/pkgs/container/lidarr-on-steroids)
+
+Image: `ghcr.io/micaharies/lidarr-on-steroids:latest` (rebuilt on every push to `main`)
 
 This repository bundles Lidarr (with its built-in plugin support) and Deemix into a docker image featuring :
   - Native Deemix integration as an indexer and downloader for Lidarr
@@ -56,7 +57,7 @@ docker run \
   -v <path>:/downloads \
   -v <path>:/music \
   --restart unless-stopped \
- youegraillot/lidarr-on-steroids
+ ghcr.io/micaharies/lidarr-on-steroids:latest
 ```
 
 ### Docker Compose
@@ -64,7 +65,7 @@ docker run \
 ```yml
 services:
   lidarr:
-    image: youegraillot/lidarr-on-steroids
+    image: ghcr.io/micaharies/lidarr-on-steroids:latest
     restart: unless-stopped
     ports:
       - "8686:8686" # Lidarr web UI

@@ -2,7 +2,7 @@ version: '3.4'
 
 services:
   lidarr-onsteroids:
-    image: youegraillot/lidarr-on-steroids
+    image: ghcr.io/micaharies/lidarr-on-steroids:latest
     build:
       context: .
     environment:
