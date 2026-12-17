@@ -24,7 +24,7 @@ RUN yarn dist-server
 RUN mv /deemix-gui/dist/deemix-server /deemix-server
 
 
-FROM ghcr.io/hotio/lidarr:pr-plugins-3.1.2.4913
+FROM ghcr.io/hotio/lidarr:release-3.1.6.5079
 
 LABEL maintainer="youegraillot"
 
